@@ -1,9 +1,11 @@
+import Link from "next/link";
+
 const cards = [
-  { icon: "✈️", title: "תכנן טיול", subtitle: "טיסות, מלון ובניית טיול חדש" },
-  { icon: "🗺️", title: "ספריית מסלולים", subtitle: "ימים מוכנים לבחירה ושיבוץ" },
-  { icon: "📅", title: "הטיול שלי", subtitle: "התוכנית היומית שבנית" },
-  { icon: "📶", title: "eSIM", subtitle: "המלצות וקישורים", online: true },
-  { icon: "ℹ️", title: "מידע שימושי", subtitle: "חניה, חירום, אגרות ואופליין" },
+  { icon: "✈️", title: "תכנן טיול", subtitle: "טיסות, מלון ובניית טיול חדש", href: "/plan" },
+  { icon: "🗺️", title: "ספריית מסלולים", subtitle: "ימים מוכנים לבחירה ושיבוץ", href: "#" },
+  { icon: "📅", title: "הטיול שלי", subtitle: "התוכנית היומית שבנית", href: "#" },
+  { icon: "📶", title: "eSIM", subtitle: "המלצות וקישורים", online: true, href: "#" },
+  { icon: "ℹ️", title: "מידע שימושי", subtitle: "חניה, חירום, אגרות ואופליין", href: "#" },
 ];
 
 const tabs = [
@@ -35,9 +37,10 @@ export default function Home() {
 
         <section className="space-y-3">
           {cards.map((card) => (
-            <button
+            <Link
               key={card.title}
-              className="w-full rounded-[24px] bg-white px-4 py-4 text-right shadow-sm ring-1 ring-black/5 transition active:scale-[0.98]"
+              href={card.href}
+              className="block w-full rounded-[24px] bg-white px-4 py-4 text-right shadow-sm ring-1 ring-black/5 transition active:scale-[0.98]"
             >
               <div className="grid grid-cols-[52px_1fr_20px] items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F2F2F7] text-2xl">
@@ -54,7 +57,7 @@ export default function Home() {
 
                 <div className="text-2xl text-[#C7C7CC]">‹</div>
               </div>
-            </button>
+            </Link>
           ))}
         </section>
       </div>
