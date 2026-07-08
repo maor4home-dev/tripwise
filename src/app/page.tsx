@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const cards = [
   { icon: "✈️", title: "תכנן טיול", subtitle: "טיסות, מלון ובניית טיול חדש", href: "/plan" },
-  { icon: "🗺️", title: "ספריית מסלולים", subtitle: "ימים מוכנים לבחירה ושיבוץ", href: "#" },
+  { icon: "🗺️", title: "ספריית מסלולים", subtitle: "עיון במסלולים, תמונות ואטרקציות", href: "/routes?mode=browse" },
   { icon: "📅", title: "הטיול שלי", subtitle: "התוכנית היומית שבנית", href: "#" },
   { icon: "📶", title: "eSIM", subtitle: "המלצות וקישורים", online: true, href: "#" },
   { icon: "ℹ️", title: "מידע שימושי", subtitle: "חניה, חירום, אגרות ואופליין", href: "#" },

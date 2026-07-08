@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import AppHeader from "../components/AppHeader";
+
+const STORAGE_KEY = "tripwise_plan_trip";
 
 const airports = [
   { code: "TLV", name: "Ben Gurion Airport (נתב״ג)" },
@@ -9,12 +13,45 @@ const airports = [
   { code: "ZRH", name: "Zurich Airport (ציריך)" },
 ];
 
+type PlanTripData = {
+  from: string;
+  to: string;
+  departDate: string;
+  returnDate: string;
+  hotel: string;
+};
+
 export default function PlanTripPage() {
   const [from, setFrom] = useState("TLV");
   const [to, setTo] = useState("BSL");
   const [departDate, setDepartDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
   const [hotel, setHotel] = useState("");
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+      const data: PlanTripData = JSON.parse(saved);
+      setFrom(data.from || "TLV");
+      setTo(data.to || "BSL");
+      setDepartDate(data.departDate || "");
+      setReturnDate(data.returnDate || "");
+      setHotel(data.hotel || "");
+    }
+
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!loaded) return;
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ from, to, departDate, returnDate, hotel })
+    );
+  }, [from, to, departDate, returnDate, hotel, loaded]);
 
   useEffect(() => {
     if (departDate && returnDate && returnDate < departDate) {
@@ -22,32 +59,22 @@ export default function PlanTripPage() {
     }
   }, [departDate, returnDate]);
 
-  const isValid = from && to && departDate && returnDate && hotel;
+  const isValid = from && to && departDate && returnDate && hotel.trim().length > 0;
 
   return (
     <main dir="rtl" className="min-h-screen bg-[#F5F5F7] px-5 pb-10 pt-8">
       <div className="mx-auto max-w-md">
-        <header className="mb-6 text-right">
-          <div className="mb-4 text-sm font-bold text-[#007AFF]">
-            שלב 1 מתוך 2
-          </div>
+        <AppHeader title="תכנן טיול" backHref="/" />
 
-          <h1 className="text-3xl font-bold text-[#1D1D1F]">תכנן טיול</h1>
-
-          <p className="mt-2 text-[#6E6E73]">
-            טיסות, תאריכים ומקום לינה
-          </p>
-        </header>
+        <p className="mb-6 text-right text-[#6E6E73]">
+          טיסות, תאריכים ומקום לינה
+        </p>
 
         <section className="space-y-4">
           <SelectField label="שדה יציאה" value={from} onChange={setFrom} />
           <SelectField label="שדה נחיתה" value={to} onChange={setTo} />
 
-          <DateField
-            label="תאריך יציאה"
-            value={departDate}
-            onChange={setDepartDate}
-          />
+          <DateField label="תאריך יציאה" value={departDate} onChange={setDepartDate} />
 
           <DateField
             label="תאריך חזרה"
@@ -57,26 +84,24 @@ export default function PlanTripPage() {
           />
 
           <label className="block rounded-3xl bg-white p-4 shadow-sm ring-1 ring-black/5">
-            <div className="mb-2 text-sm font-bold text-[#1D1D1F]">
-              מקום לינה
-            </div>
+            <div className="mb-2 text-sm font-bold">מקום לינה</div>
             <input
               value={hotel}
               onChange={(e) => setHotel(e.target.value)}
-              className="w-full bg-transparent text-right text-lg outline-none placeholder:text-[#A1A1AA]"
-              placeholder="שם מלון או כתובת"
+              placeholder="שם המלון"
+              className="w-full bg-transparent text-right text-lg outline-none"
             />
           </label>
         </section>
 
-        <button
-          disabled={!isValid}
-          className={`mt-6 w-full rounded-2xl py-4 text-lg font-bold text-white ${
-            isValid ? "bg-[#007AFF]" : "bg-[#C7C7CC]"
+        <Link
+          href={isValid ? "/routes?mode=select" : "#"}
+          className={`mt-6 block w-full rounded-2xl py-4 text-center text-lg font-bold text-white ${
+            isValid ? "bg-[#007AFF]" : "pointer-events-none bg-[#C7C7CC]"
           }`}
         >
-          המשך לספריית מסלולים
-        </button>
+          המשך לבחירת מסלולים
+        </Link>
       </div>
     </main>
   );
@@ -89,11 +114,11 @@ function SelectField({
 }: {
   label: string;
   value: string;
-  onChange: (value: string) => void;
+  onChange: (v: string) => void;
 }) {
   return (
     <label className="block rounded-3xl bg-white p-4 shadow-sm ring-1 ring-black/5">
-      <div className="mb-2 text-sm font-bold text-[#1D1D1F]">{label}</div>
+      <div className="mb-2 text-sm font-bold">{label}</div>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
@@ -117,19 +142,18 @@ function DateField({
 }: {
   label: string;
   value: string;
-  onChange: (value: string) => void;
+  onChange: (v: string) => void;
   min?: string;
 }) {
   return (
     <label className="block rounded-3xl bg-white p-4 shadow-sm ring-1 ring-black/5">
-      <div className="mb-2 text-sm font-bold text-[#1D1D1F]">{label}</div>
+      <div className="mb-2 text-sm font-bold">{label}</div>
       <input
         type="date"
         value={value}
         min={min}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-transparent text-right text-lg outline-none [color-scheme:light]"
-        style={{ textAlign: "right", direction: "rtl" }}
+        className="w-full bg-transparent text-right text-lg outline-none"
       />
     </label>
   );
