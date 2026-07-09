@@ -1,11 +1,37 @@
 import Link from "next/link";
 
 const cards = [
-  { icon: "✈️", title: "תכנן טיול", subtitle: "טיסות, מלון ובניית טיול חדש", href: "/plan" },
-  { icon: "🗺️", title: "ספריית מסלולים", subtitle: "עיון במסלולים, תמונות ואטרקציות", href: "/routes?mode=browse" },
-  { icon: "📅", title: "הטיול שלי", subtitle: "התוכנית היומית שבנית", href: "#" },
-  { icon: "📶", title: "eSIM", subtitle: "המלצות וקישורים", online: true, href: "#" },
-  { icon: "ℹ️", title: "מידע שימושי", subtitle: "חניה, חירום, אגרות ואופליין", href: "#" },
+  {
+    icon: "✈️",
+    title: "תכנן טיול",
+    subtitle: "טיסות, מלון ובניית טיול חדש",
+    href: "/plan",
+  },
+  {
+    icon: "🗺️",
+    title: "ספריית מסלולים",
+    subtitle: "עיון במסלולים, תמונות ואטרקציות",
+    href: "/routes?mode=browse",
+  },
+  {
+    icon: "📅",
+    title: "הטיול שלי",
+    subtitle: "התוכנית היומית שבנית",
+    href: "/my-trip",
+  },
+  {
+    icon: "📶",
+    title: "eSIM",
+    subtitle: "המלצות וקישורים",
+    online: true,
+    href: "#",
+  },
+  {
+    icon: "ℹ️",
+    title: "מידע שימושי",
+    subtitle: "חניה, חירום, אגרות ואופליין",
+    href: "#",
+  },
 ];
 
 const tabs = [
@@ -21,18 +47,10 @@ export default function Home() {
     <main dir="rtl" className="min-h-screen bg-[#F5F5F7] px-5 pb-28 pt-8">
       <div className="mx-auto max-w-md">
         <header className="mb-7 text-right">
-          <div className="mb-3 flex items-center justify-end gap-3">
-            <div>
-              <h1 className="text-4xl font-bold text-[#1D1D1F]">TripWise</h1>
-              <p className="mt-1 text-base leading-6 text-[#6E6E73]">
-                המדריך האישי שלך לאלזס (Alsace) ולהיער השחור (Schwarzwald)
-              </p>
-            </div>
-
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E8F2FF] text-3xl shadow-sm">
-              🏔️
-            </div>
-          </div>
+          <h1 className="text-4xl font-bold text-[#1D1D1F]">TripWise</h1>
+          <p className="mt-2 text-base leading-6 text-[#6E6E73]">
+            המדריך האישי שלך לאלזס (Alsace) ולהיער השחור (Schwarzwald)
+          </p>
         </header>
 
         <section className="space-y-3">
