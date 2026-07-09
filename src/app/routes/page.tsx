@@ -1,12 +1,20 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import AppHeader from "../components/AppHeader";
 import { routes } from "../data";
 
 export default function RoutesPage() {
+  return (
+    <Suspense fallback={null}>
+      <RoutesPageContent />
+    </Suspense>
+  );
+}
+
+function RoutesPageContent() {
   const searchParams = useSearchParams();
   const mode = searchParams.get("mode") ?? "browse";
 
@@ -18,31 +26,20 @@ export default function RoutesPage() {
     switch (filter) {
       case "france":
         return routes.filter((r) => r.country === "France");
-
       case "germany":
         return routes.filter((r) => r.country === "Germany");
-
       case "family":
         return routes.filter((r) => r.kids);
-
       default:
         return routes;
     }
   }, [filter]);
 
-  const FilterButton = ({
-    id,
-    text,
-  }: {
-    id: string;
-    text: string;
-  }) => (
+  const FilterButton = ({ id, text }: { id: string; text: string }) => (
     <button
       onClick={() => setFilter(id)}
       className={`rounded-full px-3 py-1 text-xs transition ${
-        filter === id
-          ? "bg-[#007AFF] text-white"
-          : "bg-white text-black"
+        filter === id ? "bg-[#007AFF] text-white" : "bg-white text-black"
       }`}
     >
       {text}
@@ -52,7 +49,6 @@ export default function RoutesPage() {
   return (
     <main dir="rtl" className="min-h-screen bg-[#F5F5F7] px-5 pb-10 pt-8">
       <div className="mx-auto max-w-md">
-
         <AppHeader
           title={isSelectMode ? "בחירת מסלול" : "ספריית מסלולים"}
           backHref={isSelectMode ? "/plan" : "/"}
@@ -76,21 +72,17 @@ export default function RoutesPage() {
 
               <div className="p-5">
                 <div className="flex items-center justify-between">
-
                   <div className="rounded-full bg-[#F2F2F7] px-3 py-1 text-xs">
                     {route.duration}
                   </div>
 
                   <div className="text-right">
-                    <div className="text-lg font-bold">
-                      {route.title}
-                    </div>
+                    <div className="text-lg font-bold">{route.title}</div>
 
                     <div className="mt-1 text-sm text-[#6E6E73]">
                       {route.subtitle}
                     </div>
                   </div>
-
                 </div>
 
                 <div className="mt-4 flex flex-wrap justify-end gap-2">
@@ -103,12 +95,10 @@ export default function RoutesPage() {
                     </span>
                   ))}
                 </div>
-
               </div>
             </Link>
           ))}
         </div>
-
       </div>
     </main>
   );
